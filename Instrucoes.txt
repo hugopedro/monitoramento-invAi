@@ -1,0 +1,161 @@
+Entendo! Você quer criar um sistema de monitoramento que detecte quando aparecem novos imóveis no site invistaii.com.br e receba notificações no celular quando isso acontecer.
+Vou criar uma solução completa para você:
+Criar script de monitoramento que consulta a API periodicamente
+Implementar sistema de detecção de novos códigos de imóveis
+Integrar sistema de notificações push (Telegram ou similar)
+Criar arquivo de configuração e requirements
+Adicionar logging e tratamento de erros
+hugo@hugo-VirtualBox:~$ cat > monitor_imoveis.py << 'HEREDOC_EOF'
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Monitor de Imóveis - Invistaii.com.br
+Monitora novos imóveis e envia notificações via Telegram
+"""
+
+import requests
+import json
+import time
+import logging
+from datetime import datetime
+from typing import Set, List, Dict
+import os
+from pathlib import Path
+
+# Configuração de logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('monitor_imoveis.log'),
+        logging.StreamHandler()
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
+
+HEREDOC_EOF == "__main__":ramento(intervalo_minutos=15)os)══╝veis carregados (no
+hugo@hugo-VirtualBox:~$
+hugo@hugo-VirtualBox:~$ cat > requirements.txt << 'EOF'
+requests>=2.31.0
+EOF
+hugo@hugo-VirtualBox:~$
+# Para obter o chat_id, envie uma mensagem para seu bot e acesse:
+# https://api.telegram.org/bot<SEU_TOKEN>/getUpdates
+TELEGRAM_CHAT_ID=1461115155
+EOF
+hugo@hugo-VirtualBox:~$
+etc
+    "area": ["70", 0],  # [área mínima, área máxima] - 0 significa sem máximo
+    "valor": [0, "380.000,00"]  # [valor mínimo, valor máximo]
+EOFERVALO_VERIFICACAO = 15  # A cada 15 minutos
+hugo@hugo-VirtualBox:~$
+Deixe-me criar um README completo com as instruções:
+pip install -r requirements.txt
+```
+
+EOFesenvolvido para monitorar imóveis de forma automatizada e eficiente! 🏠📱** 
+hugo@hugo-VirtualBox:~$
+Agora vou criar um script de teste e um utilitário:
+hugo@hugo-VirtualBox:~$ cat > teste_telegram.py << 'EOF'
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Script de teste para verificar se o Telegram está configurado corretamente
+"""
+
+import os
+import requests
+import sys
+
+def testar_telegram():
+    """Testa a conexão com o Telegram"""
+    
+    # Obtém credenciais
+    token = os.getenv('8408428417:AAGtuJRDytRtuziEhryJssmYxF5QTuXm9W0')
+    chat_id = os.getenv('1461115155')
+    
+    if not token:
+        print("❌ TELEGRAM_BOT_TOKEN não configurado!")
+        print("Configure com: export TELEGRAM_BOT_TOKEN='seu_token'")
+        return False
+    
+    if not chat_id:
+        print("❌ TELEGRAM_CHAT_ID não configurado!")
+        print("Configure com: export TELEGRAM_CHAT_ID='seu_chat_id'")
+        return False
+    
+    print(f"✅ Token encontrado: {token[:10]}...")
+    print(f"✅ Chat ID encontrado: {chat_id}")
+chmod +x teste_telegram.pyelse 1)═══════════════════════════╝a o bot")")e imóvei
+hugo@hugo-VirtualBox:~$
+    echo "  export TELEGRAM_BOT_TOKEN='8408428417:AAGtuJRDytRtuziEhryJssmYxF5QTuXm9W0'"
+    echo "  export TELEGRAM_CHAT_ID='1461115155'"
+    echo ""
+chmod +x iniciar_monitor.sh.py..."moveis.py"t.log 2>&1 &-r
+hugo@hugo-VirtualBox:~$
+hugo@hugo-VirtualBox:~$ ls -lah *.py *.sh *.txt *.md .env.example 2>/dev/null | 
+head -20
+-rw-rw-r-- 1 hugo hugo 1001 out  1 21:39 config.py
+-rw-rw-r-- 1 hugo hugo  279 out  1 21:39 .env.example
+-rwxrwxr-x 1 hugo hugo 2,0K out  1 21:41 iniciar_monitor.sh
+-rw-rw-r-- 1 hugo hugo  12K out  1 21:39 monitor_imoveis.py
+-rw-rw-r-- 1 hugo hugo 4,9K out  1 21:39 README.md
+-rw-rw-r-- 1 hugo hugo   17 out  1 21:39 requirements.txt
+-rwxrwxr-x 1 hugo hugo 2,3K out  1 21:41 teste_telegram.py
+hugo@hugo-VirtualBox:~$
+Criar script de monitoramento que consulta a API periodicamente
+Implementar sistema de detecção de novos códigos de imóveis
+Integrar sistema de notificações push (Telegram ou similar)
+Criar arquivo de configuração e requirements
+Adicionar logging e tratamento de erros
+Perfeito! Criei um sistema completo de monitoramento de imóveis para você! 🏠📱
+✅ O que foi criado:
+Arquivos principais:
+monitor_imoveis.py - Script principal que:
+Monitora a API do invistaii.com.br a cada 15 minutos (configurável)
+Detecta imóveis novos comparando códigos
+Envia notificações com fotos via Telegram
+Salva histórico em imoveis_conhecidos.json
+Registra logs em monitor_imoveis.log
+config.py - Configuração dos filtros de busca (editável)
+requirements.txt - Dependências Python
+README.md - Documentação completa
+teste_telegram.py - Script para testar se o Telegram está configurado corretamente
+iniciar_monitor.sh - Script para facilitar o início do monitoramento
+.env.example - Exemplo de arquivo de configuração
+🚀 Como usar:
+1. Criar bot no Telegram:
+Fale com @BotFather no Telegram
+Use /newbot e siga as instruções
+Guarde o token fornecido
+2. Obter seu Chat ID:
+Envie uma mensagem para seu bot
+Acesse: https://api.telegram.org/botSEU_TOKEN/getUpdates
+Copie o número do chat.id
+3. Configurar:
+4. Instalar e testar:
+5. Executar:
+📱 Notificações que você receberá:
+Quando um imóvel novo aparecer, você receberá:
+🏠 Foto do imóvel
+📋 Código e título
+📍 Localização (bairro/cidade)
+💵 Valor (e desconto se houver)
+📐 Área, quartos, vagas
+🔗 Link direto para o imóvel
+⚙️ Personalização:
+Edite config.py para ajustar:
+Tipos de imóveis
+Cidades e bairros
+Faixa de preço
+Área mínima/máxima
+Número de quartos
+Intervalo de verificação
+🎯 Como funciona:
+Primeira execução: Carrega todos os imóveis existentes sem notificar (evita spam)
+Próximas verificações: A cada 15 minutos, compara com os códigos salvos
+Novo imóvel detectado: Envia notificação instantânea com todos os detalhes
+Histórico: Mantém registro de todos os imóveis já vistos
+O sistema está pronto para uso! Você receberá notificações no celular sempre que um imóvel novo com essas características aparecer no site. 🎉
